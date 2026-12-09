@@ -14,10 +14,10 @@ export const profile = {
   portrait,
   availability: 'Available for select projects',
   social: {
-    facebook: 'https://www.facebook.com',
+    facebook: 'https://www.facebook.com/aashish.chaudhary.876116',
     instagram: 'https://www.instagram.com',
-    linkedin: 'https://www.linkedin.com',
-    github: 'https://github.com',
+    linkedin: 'https://www.linkedin.com/in/aashish-chaudhary-45a7a63ab/',
+    github: 'https://github.com/Aashish-Chaudhary-1437',
   },
 };
 
