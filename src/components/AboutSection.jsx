@@ -19,6 +19,11 @@ export default function AboutSection({ services, copy }) {
           </a>
         </div>
       </div>
+      <ul className="about-principles" aria-label={copy.principlesLabel}>
+        {copy.principles.map((principle) => (
+          <li key={principle}>{principle}</li>
+        ))}
+      </ul>
       <ul className="about-tags" aria-label={copy.servicesLabel}>
         {services.map((service) => <li key={service}>{service}</li>)}
       </ul>
