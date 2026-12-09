@@ -1,0 +1,57 @@
+import { ArrowUpRight } from 'lucide-react';
+
+export default function ProjectCard({ project, copy, discuss, viewProject, language }) {
+  const translated = copy || project;
+  const discussionLabel = discuss.replace('{title}', project.title);
+  return (
+    <article className="project-card">
+      <a
+        className="project-art-link"
+        href={project.url || '#contact'}
+        aria-label={project.url ? `${viewProject}: ${project.title}` : discussionLabel}
+        target={project.url ? '_blank' : undefined}
+        rel={project.url ? 'noreferrer' : undefined}
+      >
+        <div className={'project-art ' + project.tone + (project.image ? ' has-image' : '')}>
+          {project.image ? (
+            <>
+              <img
+                className="project-image"
+                src={project.image}
+                alt={translated.imageAlt || project.imageAlt || ''}
+                loading="lazy"
+                decoding="async"
+                style={{ objectPosition: project.imagePosition || 'center' }}
+              />
+              <span className="project-image-shade" aria-hidden="true" />
+            </>
+          ) : (
+            <div className={'art-mark ' + project.tone + '-mark'} aria-hidden="true">
+              {project.mark}
+            </div>
+          )}
+          <span className="art-caption" lang="en">
+            {project.title.toUpperCase()}{project.year ? ` · ${project.year}` : ''}
+          </span>
+          <span className="project-action" aria-hidden="true">
+            {viewProject} <ArrowUpRight size={16} />
+          </span>
+          <span className="project-open">
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </span>
+        </div>
+      </a>
+      <div className="project-meta">
+        <div>
+          <h3>{project.title}</h3>
+          <p>{translated.note}</p>
+        </div>
+        <span className="project-number">{project.id}</span>
+      </div>
+      <div className="project-submeta">
+        <span lang={language}>{translated.type}</span>
+        {project.year && <span>{project.year}</span>}
+      </div>
+    </article>
+  );
+}
