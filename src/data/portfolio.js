@@ -1,8 +1,8 @@
 import portrait from '../Assets/Images/photo.jpeg';
-import learningPlatformImage from '../Assets/Images/Screenshot 2026-12-09 140020.png';
-import illuminateImage from '../Assets/Images/Screenshot 2026-12-09 140054.png';
-import animeGalleryImage from '../Assets/Images/Screenshot 2026-12-09 140127.png';
-import qrCodeMasterImage from '../Assets/Images/Screenshot 2026-12-09 140146.png';
+import learningPlatformImage from '../Assets/Images/digital learning.jpeg';
+import illuminateImage from '../Assets/Images/animate-website.jpeg';
+import animeGalleryImage from '../Assets/Images/anime galley.jpeg';
+import qrCodeMasterImage from '../Assets/Images/qr.jpeg';
 
 export const profile = {
   name: 'Aashish',
