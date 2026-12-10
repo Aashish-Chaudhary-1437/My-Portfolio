@@ -1193,7 +1193,7 @@ button{
   }
   .project-number::before{width:88px;height:66px;filter:blur(10px)}
   .project-number-value{font-size:clamp(32px,10vw,50px)}
-  }
+
   .project-art{
     height:83vw;
     max-height:410px
