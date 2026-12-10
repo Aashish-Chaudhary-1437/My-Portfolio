@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import gsap from 'gsap';
 import SiteHeader from './components/SiteHeader.jsx';
 import Hero from './components/Hero.jsx';
 import WorkSection from './components/WorkSection.jsx';
@@ -19,6 +20,56 @@ export default function App() {
     }
   });
   const copy = translations[language];
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const headings = gsap.utils.toArray(
+      '.hero h1, .section-heading h2, .about-content h2, .contact-main h2',
+    );
+    if (!headings.length) return undefined;
+
+    const reveal = (heading) => {
+      gsap.fromTo(
+        heading,
+        {
+          autoAlpha: 0,
+          y: 52,
+          scale: 0.965,
+          filter: 'blur(9px)',
+          transformOrigin: 'left center',
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 1.05,
+          ease: 'power3.out',
+          clearProps: 'opacity,visibility,transform,filter',
+        },
+      );
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      headings.forEach(reveal);
+      return () => gsap.killTweensOf(headings);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        reveal(target);
+        observer.unobserve(target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+    headings.forEach((heading) => observer.observe(heading));
+    return () => {
+      observer.disconnect();
+      gsap.killTweensOf(headings);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;

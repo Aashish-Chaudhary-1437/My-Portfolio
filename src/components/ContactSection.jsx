@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { ArrowUpRight, MoveUpRight } from 'lucide-react';
 
 function WhatsAppIcon({ className }) {
@@ -12,6 +13,32 @@ function WhatsAppIcon({ className }) {
 export default function ContactSection({ email, whatsapp, copy, language }) {
   const [copied, setCopied] = useState(false);
   const [contactMethod, setContactMethod] = useState('email');
+  const contactSwitchRef = useRef(null);
+  const emailOptionRef = useRef(null);
+  const whatsappOptionRef = useRef(null);
+  const switchIndicatorRef = useRef(null);
+  const indicatorReadyRef = useRef(false);
+
+  useLayoutEffect(() => {
+    const activeOption = contactMethod === 'email' ? emailOptionRef.current : whatsappOptionRef.current;
+    if (!activeOption || !switchIndicatorRef.current) return;
+
+    const parentBorder = contactSwitchRef.current?.clientLeft || 0;
+    const x = activeOption.offsetLeft - parentBorder - 3;
+    if (!indicatorReadyRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(switchIndicatorRef.current, { x, width: activeOption.offsetWidth });
+      indicatorReadyRef.current = true;
+      return;
+    }
+
+    gsap.to(switchIndicatorRef.current, {
+      x,
+      width: activeOption.offsetWidth,
+      duration: 0.42,
+      ease: 'power3.out',
+      overwrite: true,
+    });
+  }, [contactMethod, language]);
 
   const copyEmail = async () => {
     try {
@@ -95,12 +122,14 @@ export default function ContactSection({ email, whatsapp, copy, language }) {
             <span className="eyebrow">{copy.formEyebrow}</span>
             <p>{contactMethod === 'email' ? copy.formHint : copy.whatsappHint.replace('{number}', whatsapp)}</p>
           </div>
-          <div className="contact-method-switch" role="group" aria-label={copy.methodLabel}>
+          <div className="contact-method-switch" role="group" aria-label={copy.methodLabel} ref={contactSwitchRef}>
+            <span className="contact-method-indicator" ref={switchIndicatorRef} aria-hidden="true" />
             <button
               className={contactMethod === 'email' ? 'method-active' : ''}
               type="button"
               onClick={() => setContactMethod('email')}
               aria-pressed={contactMethod === 'email'}
+              ref={emailOptionRef}
             >
               {copy.emailMethod}
             </button>
@@ -109,6 +138,7 @@ export default function ContactSection({ email, whatsapp, copy, language }) {
               type="button"
               onClick={() => setContactMethod('whatsapp')}
               aria-pressed={contactMethod === 'whatsapp'}
+              ref={whatsappOptionRef}
             >
               <WhatsAppIcon /> {copy.whatsappMethod}
             </button>

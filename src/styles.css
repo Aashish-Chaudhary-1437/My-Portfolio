@@ -683,6 +683,8 @@ button{
 }
 .contact-method-switch{
   display:inline-flex;
+  position:relative;
+  isolation:isolate;
   flex:none;
   gap:3px;
   padding:3px;
@@ -690,7 +692,21 @@ button{
   border-radius:999px;
   background:rgba(244,239,229,.06)
 }
+.contact-method-indicator{
+  position:absolute;
+  z-index:0;
+  top:3px;
+  left:3px;
+  height:32px;
+  width:0;
+  border-radius:999px;
+  background:var(--black);
+  pointer-events:none;
+  will-change:transform,width
+}
 .contact-method-switch button{
+  position:relative;
+  z-index:1;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -707,7 +723,7 @@ button{
 }
 .contact-method-switch button:hover{color:var(--ink)}
 .contact-method-switch button.method-active{
-  background:var(--black);
+  background:transparent;
   color:var(--light)
 }
 .contact-method-switch svg,.whatsapp-recipient svg,.contact-submit svg{
@@ -930,9 +946,24 @@ button{
     font-size:23px
   }
   .menu-toggle{
-    display:block;
+    display:grid;
+    place-items:center;
     position:relative;
-    z-index:7
+    z-index:7;
+    width:36px;
+    height:36px;
+    padding:0;
+    border:1px solid rgba(218,138,79,.34);
+    border-radius:50%;
+    background:rgba(218,138,79,.06);
+    color:var(--light);
+    cursor:pointer;
+    transition:background .2s ease,border-color .2s ease,color .2s ease
+  }
+  .menu-toggle:hover,.menu-toggle[aria-expanded="true"]{
+    border-color:var(--orange);
+    background:rgba(218,138,79,.14);
+    color:var(--orange)
   }
   .menu-toggle svg{
     width:19px
@@ -950,8 +981,13 @@ button{
     left:0;
     right:0;
     top:63px;
-    background:var(--paper);
-    border-bottom:1px solid var(--line);
+    z-index:6;
+    background:rgba(16,19,16,.98);
+    border:1px solid rgba(218,138,79,.22);
+    border-top:0;
+    border-radius:0 0 14px 14px;
+    box-shadow:0 20px 40px rgba(0,0,0,.32);
+    backdrop-filter:blur(16px);
     padding:25px 7%;
     margin:0;
     flex-direction:column;
@@ -962,8 +998,12 @@ button{
     display:flex
   }
   .nav a{
+    width:100%;
+    padding:4px 0;
+    color:var(--light);
     font-size:15px
   }
+  .nav a:hover,.nav a:focus-visible{color:var(--orange)}
   .hero{
     height:auto;
     min-height:670px;

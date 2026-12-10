@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 export default function SiteHeader({
@@ -10,6 +12,61 @@ export default function SiteHeader({
   onMenuToggle,
   onNavigate,
 }) {
+  const navigationRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const navigation = navigationRef.current;
+    const links = Array.from(navigation?.querySelectorAll('a') || []);
+    if (!navigation || !links.length) return undefined;
+
+    if (!menuOpen && window.matchMedia('(min-width: 601px)').matches) {
+      const headerItems = [
+        navigation.parentElement?.querySelector('.wordmark'),
+        navigation.parentElement?.querySelector('.header-right'),
+      ].filter(Boolean);
+      const timeline = gsap.timeline();
+      timeline.fromTo(headerItems, { autoAlpha: 0, y: -12 }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'opacity,visibility,transform',
+      });
+      timeline.fromTo(links, { autoAlpha: 0, y: -9 }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.42,
+        stagger: 0.075,
+        ease: 'power2.out',
+        clearProps: 'opacity,visibility,transform',
+      }, 0.12);
+      return () => timeline.kill();
+    }
+
+    if (!menuOpen) return undefined;
+
+    gsap.fromTo(navigation, { autoAlpha: 0, y: -12 }, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.32,
+      ease: 'power2.out',
+      clearProps: 'opacity,visibility,transform',
+    });
+    gsap.fromTo(links, { autoAlpha: 0, y: -9 }, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.32,
+      stagger: 0.075,
+      delay: 0.06,
+      ease: 'power2.out',
+      clearProps: 'opacity,visibility,transform',
+    });
+
+    return () => gsap.killTweensOf([navigation, ...links]);
+  }, [menuOpen]);
+
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" aria-label={copy.backToTop}>
@@ -19,6 +76,7 @@ export default function SiteHeader({
         id="primary-navigation"
         className={menuOpen ? 'nav nav-open' : 'nav'}
         aria-label={copy.mainNavigation}
+        ref={navigationRef}
       >
         <a href="#work" onClick={onNavigate}>{copy.work} <small>04</small></a>
         <a href="#about" onClick={onNavigate}>{copy.about}</a>
