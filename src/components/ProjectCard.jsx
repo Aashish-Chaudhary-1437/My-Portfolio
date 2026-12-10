@@ -5,6 +5,13 @@ export default function ProjectCard({ project, copy, discuss, viewProject, langu
   const discussionLabel = discuss.replace('{title}', project.title);
   return (
     <article className="project-card">
+      <div className="project-meta">
+        <div>
+          <h3>{project.title}</h3>
+          <p>{translated.note}</p>
+        </div>
+        <span className="project-number">{project.id}</span>
+      </div>
       <a
         className="project-art-link"
         href={project.url || '#contact'}
@@ -30,6 +37,7 @@ export default function ProjectCard({ project, copy, discuss, viewProject, langu
               {project.mark}
             </div>
           )}
+          <span className="project-cover-type" lang={language}>{translated.type}</span>
           <span className="art-caption" lang="en">
             {project.title.toUpperCase()}{project.year ? ` · ${project.year}` : ''}
           </span>
@@ -41,17 +49,7 @@ export default function ProjectCard({ project, copy, discuss, viewProject, langu
           </span>
         </div>
       </a>
-      <div className="project-meta">
-        <div>
-          <h3>{project.title}</h3>
-          <p>{translated.note}</p>
-        </div>
-        <span className="project-number">{project.id}</span>
-      </div>
-      <div className="project-submeta">
-        <span lang={language}>{translated.type}</span>
-        {project.year && <span>{project.year}</span>}
-      </div>
+      {project.year && <div className="project-submeta"><span>{project.year}</span></div>}
     </article>
   );
 }

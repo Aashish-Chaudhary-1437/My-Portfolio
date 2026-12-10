@@ -55,7 +55,7 @@ button{
   margin-left:70px
 }
 .nav a{
-  font-size:12px;
+  font-size:14px;
   font-weight:600;
   display:flex;
   align-items:center;
@@ -63,7 +63,7 @@ button{
 }
 .nav small{
   color:var(--muted);
-  font:10px var(--mono)
+  font:11px var(--mono)
 }
 .header-right{
   display:flex;
@@ -74,7 +74,7 @@ button{
   border:1px solid var(--line);
   background:transparent;
   padding:7px 10px;
-  font:10px var(--mono);
+  font:12px var(--mono);
   cursor:pointer;
   white-space:nowrap
 }
@@ -96,7 +96,7 @@ button{
   letter-spacing:0
 }
 .availability{
-  font:10px var(--mono);
+  font:11px var(--mono);
   color:var(--muted)
 }
 .availability i{
@@ -159,11 +159,11 @@ button{
   justify-content:center;
   background:linear-gradient(125deg,transparent 0%,rgba(218,138,79,.13) 45%,rgba(218,138,79,.24) 100%);
   color:var(--muted);
-  font:9px var(--mono);
+  font:10px var(--mono);
   letter-spacing:.14em
 }
 .hero-topline,.hero-bottom,.eyebrow,.contact-top>span:last-child,.contact-bottom,.project-submeta,.site-footer>span,.back-top{
-  font:9px var(--mono);
+  font:10px var(--mono);
   letter-spacing:.075em;
   color:var(--muted)
 }
@@ -209,7 +209,7 @@ button{
   max-width:460px;
   margin:0;
   color:var(--ink);
-  font:400 17px/1.55 var(--display);
+  font:400 18px/1.55 var(--display);
   letter-spacing:-.025em
 }
 .hero-intro em{
@@ -224,7 +224,7 @@ button{
   align-items:center;
   border-bottom:1px solid rgba(16,19,16,.38);
   padding-bottom:8px;
-  font-size:11px;
+  font-size:13px;
   font-weight:600
 }
 .hero-spark{
@@ -297,7 +297,7 @@ button{
   text-shadow:0 0 24px rgba(218,138,79,.1)
 }
 .section-heading>p{
-  font-size:12px;
+  font-size:14px;
   line-height:1.7;
   color:var(--muted);
   margin:0 0 6px
@@ -330,7 +330,7 @@ button{
   height:auto;
   min-height:0;
   max-height:none;
-  aspect-ratio:16/10
+  aspect-ratio:5/4
 }
 .project-image{
   position:absolute;
@@ -344,14 +344,14 @@ button{
 .project-image-shade{
   position:absolute;
   z-index:1;
-  inset:52% 0 0;
-  background:linear-gradient(transparent,rgba(16,19,16,.72));
+  inset:40% 0 0;
+  background:linear-gradient(transparent,rgba(16,19,16,.82));
   pointer-events:none;
   transition:inset .28s ease,background .28s ease
 }
 .project-card:hover .project-image-shade,.project-art-link:focus-visible .project-image-shade{
   inset:0;
-  background:rgba(16,19,16,.42)
+  background:rgba(16,19,16,.54)
 }
 .project-action{
   position:absolute;
@@ -366,7 +366,7 @@ button{
   border-radius:999px;
   background:var(--light);
   color:var(--black);
-  font:500 11px var(--mono);
+  font:500 13px var(--mono);
   white-space:nowrap;
   opacity:0;
   transform:translate(-50%,calc(-50% + 8px));
@@ -444,7 +444,7 @@ button{
   position:absolute;
   left:7%;
   top:8%;
-  font:9px var(--mono);
+  font:11px var(--mono);
   letter-spacing:.1em;
   opacity:.72
 }
@@ -454,28 +454,58 @@ button{
   bottom:17px;
   z-index:2;
   color:var(--light);
-  font-size:10px;
+  font-size:12px;
   letter-spacing:.09em;
   opacity:1;
   text-shadow:0 1px 8px rgba(16,19,16,.5)
 }
+.project-cover-type{
+  position:absolute;
+  z-index:2;
+  top:16px;
+  left:16px;
+  max-width:calc(100% - 78px);
+  overflow:hidden;
+  padding:8px 11px;
+  border:1px solid rgba(244,239,229,.22);
+  border-radius:999px;
+  background:rgba(16,19,16,.72);
+  color:var(--light);
+  font:500 12px var(--mono);
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  backdrop-filter:blur(10px)
+}
 .project-meta{
   display:flex;
   justify-content:space-between;
-  padding:15px 0 10px
+  align-items:flex-start;
+  gap:16px;
+  padding:0 0 16px
+}
+.project-meta>div{
+  flex:1;
+  min-width:0;
+  padding:14px 17px;
+  border:1px solid rgba(218,138,79,.18);
+  border-radius:14px;
+  background:rgba(244,239,229,.045);
+  box-shadow:inset 0 1px rgba(244,239,229,.035),0 12px 28px rgba(0,0,0,.12);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px)
 }
 .project-meta h3{
-  font:600 19px var(--display);
+  font:600 22px var(--display);
   letter-spacing:-.04em;
   margin:0 0 5px
 }
 .project-meta p{
-  font-size:11px;
+  font-size:14px;
   color:var(--muted);
   margin:0
 }
 .project-number{
-  font:10px var(--mono);
+  font:12px var(--mono);
   color:var(--muted)
 }
 .project-submeta{
@@ -490,7 +520,7 @@ button{
   justify-content:space-between;
   padding:17px 0;
   border-top:1px solid var(--line);
-  font-size:11px;
+  font-size:13px;
   color:var(--muted)
 }
 .all-work span{
@@ -524,14 +554,26 @@ button{
 .about-content h2{
   font-size:clamp(42px,5.1vw,68px)
 }
-.about-content h2 span{
-  color:rgba(244,239,229,.4)
+.about-content h2.about-heading-rotator{
+  display:grid;
+  align-content:start;
+  min-height:2.9em;
+  padding:.12em .03em .18em;
+  line-height:1.12;
+  overflow:hidden
+}
+.language-nepali .about-content h2.about-heading-rotator{line-height:1.32}
+.about-heading-sentence{
+  display:block;
+  grid-area:1/1;
+  align-self:start;
+  will-change:transform,opacity
 }
 .about-copy{
   max-width:395px
 }
 .about-copy p{
-  font-size:13px;
+  font-size:15px;
   line-height:1.8;
   color:var(--muted);
   margin:0 0 16px
@@ -553,7 +595,7 @@ button{
   align-items:flex-start;
   gap:10px;
   color:var(--ink);
-  font:500 13px/1.5 var(--display)
+  font:500 15px/1.5 var(--display)
 }
 .about-principles li::before{
   content:'•';
@@ -569,7 +611,7 @@ button{
   flex-wrap:wrap
 }
 .about-tags span{
-  font:9px var(--mono);
+  font:11px var(--mono);
   border:1px solid var(--line);
   padding:9px 12px;
   border-radius:20px;
@@ -610,7 +652,7 @@ button{
   padding-bottom:9px
 }
 .contact-action p{
-  font-size:12px;
+  font-size:14px;
   line-height:1.7;
   color:var(--muted);
   margin:0 0 21px
@@ -626,7 +668,7 @@ button{
   gap:20px;
   width:100%;
   text-align:left;
-  font:500 13px var(--mono);
+  font:500 14px var(--mono);
   cursor:pointer
 }
 .email-button svg{
@@ -679,7 +721,7 @@ button{
 .contact-form-heading p{
   margin:0;
   color:var(--muted);
-  font-size:11px
+  font-size:13px
 }
 .contact-method-switch{
   display:inline-flex;
@@ -717,7 +759,7 @@ button{
   border-radius:999px;
   background:transparent;
   color:var(--muted);
-  font:10px var(--mono);
+  font:12px var(--mono);
   cursor:pointer;
   transition:background .18s ease,color .18s ease
 }
@@ -741,20 +783,20 @@ button{
   border:1px solid var(--line);
   background:rgba(244,239,229,.08);
   color:var(--muted);
-  font-size:11px
+  font-size:13px
 }
 .whatsapp-recipient svg{color:var(--orange)}
 .whatsapp-recipient strong{
   margin-left:auto;
   color:var(--ink);
-  font:500 11px var(--mono);
+  font:500 13px var(--mono);
   white-space:nowrap
 }
 .contact-form label{
   display:grid;
   gap:8px;
   color:var(--muted);
-  font:9px var(--mono);
+  font:11px var(--mono);
   letter-spacing:.04em
 }
 .contact-form input,.contact-form textarea{
@@ -764,7 +806,7 @@ button{
   background:rgba(244,239,229,.08);
   color:var(--ink);
   padding:13px 14px;
-  font:12px 'DM Sans',sans-serif;
+  font:14px 'DM Sans',sans-serif;
   letter-spacing:normal
 }
 .contact-form textarea{resize:vertical;min-height:110px}
@@ -783,7 +825,7 @@ button{
   background:var(--black);
   color:var(--light);
   padding:14px 17px;
-  font:9px var(--mono);
+  font:11px var(--mono);
   cursor:pointer;
   transition:background .2s ease,transform .2s ease
 }
@@ -802,7 +844,7 @@ button{
 }
 .site-footer>span{
   text-align:center;
-  font-size:8px
+  font-size:10px
 }
 .socials{
   display:flex;
@@ -971,9 +1013,9 @@ button{
   .header-right{
     gap:12px
   }
-  .language-toggle{padding:6px 8px;font-size:9px}
+  .language-toggle{padding:6px 8px;font-size:10px}
   .availability{
-    font-size:8px
+    font-size:9px
   }
   .nav{
     display:none;
@@ -1019,7 +1061,7 @@ button{
   .hero-portrait{opacity:.55}
   .hero-portrait-slot{opacity:.52}
   .hero-topline{
-    font-size:7px
+    font-size:9px
   }
   .hero-grid{
     display:flex;
@@ -1043,7 +1085,7 @@ button{
   }
   .hero-intro{
     max-width:57%;
-    font-size:13px;
+    font-size:14px;
     line-height:1.5
   }
   .hero-bottom .text-link{
@@ -1052,7 +1094,7 @@ button{
     justify-content:flex-end;
     gap:6px;
     text-align:right;
-    font-size:10px
+    font-size:12px
   }
   .hero-graphic{
     width:270px;
@@ -1061,7 +1103,7 @@ button{
     bottom:-128px
   }
   .hero-bottom{
-    font-size:7px
+    font-size:9px
   }
   .language-nepali .hero h1{font-size:clamp(42px,13vw,76px)}
   .language-nepali .section-heading h2{font-size:clamp(36px,10vw,53px)}
@@ -1086,7 +1128,7 @@ button{
     display:block
   }
   .section-heading>p{
-    font-size:11px;
+    font-size:13px;
     margin-top:16px
   }
   .project-grid{
@@ -1098,14 +1140,14 @@ button{
     max-height:410px
   }
   .project-meta h3{
-    font-size:18px
+    font-size:20px
   }
   .project-meta p{
-    font-size:10px
+    font-size:13px
   }
   .all-work{
     margin-top:35px;
-    font-size:10px
+    font-size:12px
   }
   .about-section{
     padding-top:72px;
@@ -1124,14 +1166,14 @@ button{
     margin-bottom:27px
   }
   .about-copy p{
-    font-size:12px
+    font-size:14px
   }
   .about-tags{
     margin-top:38px;
     gap:7px
   }
   .about-tags span{
-    font-size:8px;
+    font-size:10px;
     padding:8px 10px
   }
   .contact-section{
@@ -1144,7 +1186,7 @@ button{
   .contact-method-switch{align-self:flex-start}
   .message-field{grid-column:auto}
   .contact-top>span:last-child{
-    font-size:7px
+    font-size:9px
   }
   .contact-main{
     display:block;
@@ -1159,10 +1201,10 @@ button{
   }
   .contact-action p{
     max-width:270px;
-    font-size:11px
+    font-size:13px
   }
   .contact-bottom{
-    font-size:7px;
+    font-size:9px;
     flex-wrap:wrap;
     gap:12px
   }
@@ -1177,7 +1219,7 @@ button{
   .site-footer>span{
     grid-column:1/-1;
     grid-row:2;
-    font-size:7px;
+    font-size:9px;
     text-align:left
   }
   .socials{
@@ -1255,9 +1297,12 @@ a:focus-visible,button:focus-visible{
   }
 }
 .about-tags li{
-  font:9px var(--mono);
+  font:11px var(--mono);
   border:1px solid var(--line);
   padding:9px 12px;
   border-radius:20px;
   color:var(--muted)
+}
+@media(max-width:600px){
+  .about-tags li{font-size:10px}
 }

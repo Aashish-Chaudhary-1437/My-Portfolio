@@ -69,6 +69,7 @@ export const projects = [
     imageAlt: 'QR Code Master app with QR code generator and decoder panels',
     note: 'Create QR codes from text and decode them from image uploads.',
   },
+
 ];
 
 export const services = [

@@ -25,7 +25,7 @@ export default function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const headings = gsap.utils.toArray(
-      '.hero h1, .section-heading h2, .about-content h2, .contact-main h2',
+      '.hero h1, .section-heading h2, .contact-main h2',
     );
     if (!headings.length) return undefined;
 
