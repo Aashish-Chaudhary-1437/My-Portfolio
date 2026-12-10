@@ -1299,7 +1299,7 @@ button{
   .green-mark{
     font-size:44px
   }
-}
+
 @media(hover:none){
   .project-action{
     opacity:1;
