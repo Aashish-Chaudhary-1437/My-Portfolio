@@ -1,4 +1,18 @@
+import { Fragment } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+
+function HighlightedWords({ text }) {
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <span className="project-text-highlight">
+      {words.map((word, index) => (
+        <Fragment key={`${index}-${word}`}>
+          <span className="project-word">{word}</span>{index < words.length - 1 ? ' ' : null}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
 
 export default function ProjectCard({ project, copy, discuss, viewProject, language }) {
   const translated = copy || project;
@@ -7,10 +21,9 @@ export default function ProjectCard({ project, copy, discuss, viewProject, langu
     <article className="project-card">
       <div className="project-meta">
         <div>
-          <h3>{project.title}</h3>
-          <p>{translated.note}</p>
+          <h3><HighlightedWords text={project.title} /></h3>
+          <p><HighlightedWords text={translated.note} /></p>
         </div>
-        <span className="project-number">{project.id}</span>
       </div>
       <a
         className="project-art-link"

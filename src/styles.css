@@ -92,7 +92,7 @@ button{
   line-height:1.2
 }
 .language-nepali .contact-main h2{font-size:clamp(44px,6.5vw,94px)}
-.language-nepali .hero-topline,.language-nepali .eyebrow,.language-nepali .contact-top>span:last-child,.language-nepali .contact-bottom,.language-nepali .project-submeta,.language-nepali .site-footer>span,.language-nepali .back-top{
+.language-nepali .hero-topline,.language-nepali .eyebrow,.language-nepali .contact-top>span:last-child,.language-nepali .contact-bottom,.language-nepali .project-submeta,.language-nepali .site-footer>span{
   letter-spacing:0
 }
 .availability{
@@ -162,7 +162,7 @@ button{
   font:10px var(--mono);
   letter-spacing:.14em
 }
-.hero-topline,.hero-bottom,.eyebrow,.contact-top>span:last-child,.contact-bottom,.project-submeta,.site-footer>span,.back-top{
+.hero-topline,.hero-bottom,.eyebrow,.contact-top>span:last-child,.contact-bottom,.project-submeta,.site-footer>span{
   font:10px var(--mono);
   letter-spacing:.075em;
   color:var(--muted)
@@ -307,13 +307,23 @@ button{
 }
 .project-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  column-gap:22px;
-  row-gap:46px
+  grid-template-columns:1fr;
+  row-gap:76px
+}
+.project-row{
+  position:relative;
+  min-width:0
 }
 .project-card{
   display:block;
+  width:58%;
   border-radius:12px
+}
+.project-row-left .project-card{margin-right:auto}
+.project-row-right .project-card{margin-left:auto}
+.project-word{
+  display:inline-block;
+  will-change:transform,opacity
 }
 .project-art-link{
   display:block;
@@ -485,29 +495,91 @@ button{
 }
 .project-meta>div{
   flex:1;
-  min-width:0;
-  padding:14px 17px;
-  border:1px solid rgba(218,138,79,.18);
-  border-radius:14px;
-  background:rgba(244,239,229,.045);
-  box-shadow:inset 0 1px rgba(244,239,229,.035),0 12px 28px rgba(0,0,0,.12);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px)
+  min-width:0
 }
 .project-meta h3{
   font:600 22px var(--display);
   letter-spacing:-.04em;
-  margin:0 0 5px
+  line-height:1.4;
+  margin:0 0 8px
 }
 .project-meta p{
   font-size:14px;
+  line-height:1.65;
   color:var(--muted);
   margin:0
 }
-.project-number{
-  font:12px var(--mono);
-  color:var(--muted)
+.project-meta h3 .project-text-highlight,.project-meta p .project-text-highlight{
+  display:inline;
+  padding:.1em .34em .18em;
+  border:1px solid;
+  border-radius:.62em;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease
 }
+.project-meta h3 .project-text-highlight{
+  border-color:rgba(218,138,79,.3);
+  background:rgba(218,138,79,.13);
+  box-shadow:0 0 18px rgba(218,138,79,.1)
+}
+.project-meta p .project-text-highlight{
+  border-color:rgba(244,239,229,.16);
+  background:rgba(244,239,229,.07);
+  box-shadow:0 0 16px rgba(244,239,229,.045)
+}
+.project-card:hover .project-meta h3 .project-text-highlight{
+  border-color:rgba(218,138,79,.46);
+  background:rgba(218,138,79,.18);
+  box-shadow:0 0 24px rgba(218,138,79,.16)
+}
+.project-card:hover .project-meta p .project-text-highlight{
+  border-color:rgba(244,239,229,.25);
+  background:rgba(244,239,229,.095);
+  box-shadow:0 0 20px rgba(244,239,229,.065)
+}
+.project-number{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:68%;
+  width:28%;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+  pointer-events:none;
+  user-select:none;
+  will-change:transform,opacity
+}
+.project-number::before{
+  content:'';
+  position:absolute;
+  z-index:0;
+  left:50%;
+  top:50%;
+  width:clamp(110px,18vw,220px);
+  height:clamp(84px,12vw,140px);
+  transform:translate(-50%,-50%);
+  background:
+    radial-gradient(ellipse at 28% 46%,rgba(218,138,79,.24) 0 7%,transparent 34%),
+    radial-gradient(ellipse at 62% 31%,rgba(218,138,79,.18) 0 9%,transparent 38%),
+    radial-gradient(ellipse at 73% 68%,rgba(218,138,79,.16) 0 6%,transparent 32%),
+    radial-gradient(ellipse at 44% 65%,rgba(218,138,79,.12) 0 12%,transparent 40%);
+  filter:blur(12px);
+  pointer-events:none
+}
+.project-number-value{
+  position:relative;
+  z-index:1;
+  display:inline-block;
+  color:var(--orange);
+  font:500 clamp(64px,10vw,132px)/.9 var(--display);
+  letter-spacing:-.08em;
+  text-shadow:0 0 20px rgba(218,138,79,.28)
+}
+.project-row-right .project-number{left:4%}
 .project-submeta{
   display:flex;
   justify-content:space-between;
@@ -557,7 +629,6 @@ button{
 .about-content h2.about-heading-rotator{
   display:grid;
   align-content:start;
-  min-height:2.9em;
   padding:.12em .03em .18em;
   line-height:1.12;
   overflow:hidden
@@ -570,7 +641,8 @@ button{
   will-change:transform,opacity
 }
 .about-copy{
-  max-width:395px
+  max-width:600px;
+  margin-left:auto
 }
 .about-copy p{
   font-size:15px;
@@ -656,26 +728,6 @@ button{
   line-height:1.7;
   color:var(--muted);
   margin:0 0 21px
-}
-.email-button{
-  border:0;
-  border-bottom:1px solid rgba(244,239,229,.42);
-  background:transparent;
-  padding:0 0 9px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  width:100%;
-  text-align:left;
-  font:500 14px var(--mono);
-  cursor:pointer
-}
-.email-button svg{
-  color:var(--orange)
-}
-.email-button span{
-  color:var(--ink)
 }
 .contact-bottom{
   border-top:1px solid var(--line);
@@ -835,7 +887,7 @@ button{
   padding:0 6.2%;
   background:radial-gradient(ellipse 120% 160% at 50% 0%,rgba(218,138,79,.06),transparent 100%),var(--black);
   display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
   column-gap:26px
 }
@@ -909,10 +961,6 @@ button{
   width:16px;
   height:16px
 }
-.back-top{
-  text-align:right;
-  font-size:8px
-}
 @media(max-width:800px){
   .site-header{
     padding:0 5%;
@@ -974,10 +1022,7 @@ button{
   .site-footer{
     padding:0 5%;
     grid-template-columns:auto minmax(0,1fr) auto;
-    column-gap:18px
-  }
-  .back-top{
-    display:none
+    column-gap:12px
   }
 }
 @media(max-width:600px){
@@ -1133,7 +1178,21 @@ button{
   }
   .project-grid{
     grid-template-columns:1fr;
-    row-gap:30px
+    row-gap:54px
+  }
+  .project-card{
+    width:82%
+  }
+  .project-row-left .project-number{
+    left:84%;
+    width:16%
+  }
+  .project-row-right .project-number{
+    left:2%;
+    width:16%
+  }
+  .project-number::before{width:88px;height:66px;filter:blur(10px)}
+  .project-number-value{font-size:clamp(32px,10vw,50px)}
   }
   .project-art{
     height:83vw;
@@ -1212,15 +1271,16 @@ button{
   .site-footer{
     min-height:94px;
     padding:15px 6%;
-    grid-template-columns:auto minmax(0,1fr);
+    grid-template-columns:minmax(0,1fr) auto;
     grid-template-rows:auto auto;
     row-gap:12px
   }
   .site-footer>span{
-    grid-column:1/-1;
+    grid-column:1;
     grid-row:2;
     font-size:9px;
-    text-align:left
+    text-align:left;
+    min-width:0
   }
   .socials{
     grid-column:2;

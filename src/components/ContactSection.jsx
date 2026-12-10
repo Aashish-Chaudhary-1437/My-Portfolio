@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowUpRight, MoveUpRight } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 
 function WhatsAppIcon({ className }) {
   return (
@@ -11,7 +11,6 @@ function WhatsAppIcon({ className }) {
 }
 
 export default function ContactSection({ email, whatsapp, copy, language }) {
-  const [copied, setCopied] = useState(false);
   const [contactMethod, setContactMethod] = useState('email');
   const contactSwitchRef = useRef(null);
   const emailOptionRef = useRef(null);
@@ -39,16 +38,6 @@ export default function ContactSection({ email, whatsapp, copy, language }) {
       overwrite: true,
     });
   }, [contactMethod, language]);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = 'mailto:' + email;
-    }
-  };
 
   const handleContactSubmit = (event) => {
     event.preventDefault();
@@ -86,24 +75,13 @@ export default function ContactSection({ email, whatsapp, copy, language }) {
         <h2 id="contact-title">{copy.headingTop}<br />{copy.headingBottom} <em>{copy.headingEmphasis}</em></h2>
         <div className="contact-action">
           <p>{copy.intro}</p>
-          <button
-            onClick={copyEmail}
-            className="email-button"
-            type="button"
-            aria-live="polite"
-          >
-            {copied ? copy.copied : email}
-            {copied
-              ? <span aria-hidden="true">✓</span>
-              : <MoveUpRight size={20} aria-hidden="true" />}
-          </button>
         </div>
       </div>
       <div className="contact-bottom">
         <span>{copy.bottomLine}</span>
         <div className="contact-bottom-links">
           <a className="contact-method-link" href={'mailto:' + email}>
-            {copy.sendEmail} <ArrowUpRight size={13} aria-hidden="true" />
+            <Mail size={14} aria-hidden="true" /> {copy.sendEmail} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
           <a
             className="contact-method-link"
@@ -131,7 +109,7 @@ export default function ContactSection({ email, whatsapp, copy, language }) {
               aria-pressed={contactMethod === 'email'}
               ref={emailOptionRef}
             >
-              {copy.emailMethod}
+              <Mail size={15} aria-hidden="true" /> {copy.emailMethod}
             </button>
             <button
               className={contactMethod === 'whatsapp' ? 'method-active' : ''}

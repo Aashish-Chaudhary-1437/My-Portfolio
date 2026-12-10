@@ -28,10 +28,6 @@ export default function SiteFooter({ initials, name, social, copy }) {
         </a>
       </div>
 
-      <a href="#top" className="back-top">
-        {copy.backToTop}
-      </a>
-
     </footer>
   );
 }
