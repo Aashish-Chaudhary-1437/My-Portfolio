@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.aashishchaudhary.info.np/sitemap.xml
