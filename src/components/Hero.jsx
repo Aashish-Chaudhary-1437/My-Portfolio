@@ -22,7 +22,15 @@ export default function Hero({ role, location, portrait, copy }) {
       <div className="hero-grid">
         <div className="hero-title-wrap">
           <h1 id="hero-title">
-            {copy.headingTop}<br />{copy.headingBottom}<span className="title-dot">{copy.headingMark}</span>
+            <span className="hero-title-line">
+              <span className="hero-title-text">{copy.headingTop}</span>
+            </span>
+            <br />
+            <span className="hero-title-line">
+              <span className="hero-title-text">
+                {copy.headingBottom}<span className="title-dot">{copy.headingMark}</span>
+              </span>
+            </span>
           </h1>
           <div className="hero-spark" aria-hidden="true"><Asterisk /></div>
         </div>

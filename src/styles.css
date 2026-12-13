@@ -201,6 +201,45 @@ button{
   z-index:1;
   text-shadow:0 0 26px rgba(218,138,79,.12)
 }
+.hero-title-line{
+  position:relative;
+  isolation:isolate;
+  display:inline-block;
+  max-width:100%;
+}
+.hero-title-line::before,.hero-title-line::after{
+  content:'';
+  position:absolute;
+  z-index:0;
+  top:50%;
+  left:50%;
+  width:72%;
+  height:125%;
+  border:1px solid rgba(218,138,79,.55);
+  border-radius:50%;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(.25)
+}
+.hero-title-line::after{border-color:rgba(244,239,229,.32)}
+.hero-title-line:hover::before,.hero-title-line:hover::after{
+  animation:hero-water-ripple 1.15s ease-out both
+}
+.hero-title-line:hover::after{animation-delay:.16s}
+.hero-title-text{
+  position:relative;
+  z-index:1;
+  transition:color .3s ease,text-shadow .3s ease
+}
+.hero-title-line:hover .hero-title-text{
+  color:var(--orange);
+  text-shadow:0 0 28px rgba(218,138,79,.38)
+}
+@keyframes hero-water-ripple{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}
+  18%{opacity:.8}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}
+}
 .hero-bottom{
   align-items:flex-end;
   gap:32px
