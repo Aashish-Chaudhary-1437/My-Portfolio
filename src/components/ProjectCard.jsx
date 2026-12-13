@@ -21,7 +21,7 @@ export default function ProjectCard({ project, copy, discuss, viewProject, langu
     <article className="project-card">
       <div className="project-meta">
         <div>
-          <h3><HighlightedWords text={project.title} /></h3>
+          <h3 className="heading-hover"><HighlightedWords text={project.title} /></h3>
           <p><HighlightedWords text={translated.note} /></p>
         </div>
       </div>

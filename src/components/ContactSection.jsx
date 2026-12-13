@@ -72,7 +72,11 @@ export default function ContactSection({ email, whatsapp, copy, language }) {
         <span>{copy.prompt}</span>
       </div>
       <div className="contact-main">
-        <h2 id="contact-title">{copy.headingTop}<br />{copy.headingBottom} <em>{copy.headingEmphasis}</em></h2>
+        <h2 id="contact-title" className="heading-hover">
+          <span className="heading-hover-text">
+            {copy.headingTop}<br />{copy.headingBottom} <em className="heading-hover-text">{copy.headingEmphasis}</em>
+          </span>
+        </h2>
         <div className="contact-action">
           <p>{copy.intro}</p>
         </div>

@@ -6,7 +6,7 @@ import WorkSection from './components/WorkSection.jsx';
 import AboutSection from './components/AboutSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
-import { profile, projects, services } from './data/portfolio.js';
+import { profile, projects } from './data/portfolio.js';
 import { translations } from './data/translations.js';
 import './styles.css';
 
@@ -108,7 +108,7 @@ export default function App() {
           copy={copy.hero}
         />
         <WorkSection projects={projects} copy={copy.work} language={language} />
-        <AboutSection services={copy.about.services || services} copy={copy.about} />
+        <AboutSection services={copy.about.services} copy={copy.about} />
         <ContactSection email={profile.email} whatsapp={profile.whatsapp} copy={copy.contact} language={language} />
       </main>
       <SiteFooter initials={profile.initials} name={copy.displayName} social={profile.social} copy={copy.footer} />

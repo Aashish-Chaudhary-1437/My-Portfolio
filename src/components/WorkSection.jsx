@@ -114,8 +114,11 @@ export default function WorkSection({ projects, copy, language }) {
       <div className="section-heading">
         <div>
           <span className="eyebrow">{copy.eyebrow}</span>
-          <h2 id="work-title">
-            {copy.headingTop}<br className="mobile-break" /> {copy.headingBottom}<span className="title-dot">{copy.headingMark}</span>
+          <h2 id="work-title" className="heading-hover">
+            <span className="heading-hover-text">
+              {copy.headingTop}<br className="mobile-break" /> {copy.headingBottom}
+              <span className="title-dot heading-hover-text">{copy.headingMark}</span>
+            </span>
           </h2>
         </div>
         <p>{copy.description}</p>
