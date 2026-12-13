@@ -1,14 +1,77 @@
+import { useEffect, useRef } from 'react';
 import { Asterisk, ArrowDownRight } from 'lucide-react';
 
 export default function Hero({ role, location, portrait, copy }) {
+  const portraitRef = useRef(null);
+  const stretchTimerRef = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(stretchTimerRef.current), []);
+
+  const releasePortrait = (clientX, clientY) => {
+    const image = portraitRef.current;
+    if (!image || image.dataset.active !== 'true') return;
+
+    const bounds = image.getBoundingClientRect();
+    const exitX = Math.max(-1, Math.min(1, (clientX - (bounds.left + bounds.width / 2)) / (bounds.width / 2)));
+    const exitY = Math.max(-1, Math.min(1, (clientY - (bounds.top + bounds.height / 2)) / (bounds.height / 2)));
+    image.style.setProperty('--portrait-exit-x', `${exitX * 5}px`);
+    image.style.setProperty('--portrait-exit-y', `${exitY * 4}px`);
+    image.dataset.active = 'false';
+    image.dataset.stretch = 'true';
+
+    window.clearTimeout(stretchTimerRef.current);
+    stretchTimerRef.current = window.setTimeout(() => {
+      if (portraitRef.current) portraitRef.current.dataset.stretch = 'false';
+    }, 170);
+  };
+
+  const handleHeroPointerMove = (event) => {
+    const image = portraitRef.current;
+    if (!image) return;
+    if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      releasePortrait(event.clientX, event.clientY);
+      return;
+    }
+
+    const bounds = image.getBoundingClientRect();
+    const insidePortrait = event.clientX >= bounds.left
+      && event.clientX <= bounds.right
+      && event.clientY >= bounds.top
+      && event.clientY <= bounds.bottom;
+    if (!insidePortrait) {
+      releasePortrait(event.clientX, event.clientY);
+      return;
+    }
+
+    window.clearTimeout(stretchTimerRef.current);
+    image.dataset.stretch = 'false';
+    image.dataset.active = 'true';
+    const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
+    image.style.setProperty('--portrait-tilt-x', `${-y * 4}deg`);
+    image.style.setProperty('--portrait-tilt-y', `${x * 6}deg`);
+    image.style.setProperty('--portrait-shift-x', `${x * 4}px`);
+    image.style.setProperty('--portrait-shift-y', `${y * 3}px`);
+  };
+
+  const handleHeroPointerLeave = (event) => {
+    releasePortrait(event.clientX, event.clientY);
+  };
+
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section
+      className="hero"
+      aria-labelledby="hero-title"
+      onPointerMove={handleHeroPointerMove}
+      onPointerLeave={handleHeroPointerLeave}
+    >
       {portrait ? (
         <img
           className="hero-portrait"
           src={portrait}
           alt={copy.imageAlt}
           fetchPriority="high"
+          ref={portraitRef}
         />
       ) : (
         <div className="hero-portrait-slot" aria-hidden="true">

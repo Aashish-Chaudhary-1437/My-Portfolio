@@ -21,10 +21,10 @@ const skillIcons = {
   react: { Icon: SiReact, color: '#61DAFB' },
   laravel: { Icon: SiLaravel, color: '#FF2D20' },
   python: { Icon: SiPython, color: '#3776AB' },
-  animation: { Icon: Clapperboard, color: '#D98245' },
+  animation: { Icon: Clapperboard, color: '#00DDF2' },
   uiux: { Icon: SiFigma, color: '#A259FF' },
-  projects: { Icon: FolderGit2, color: '#F0A35E' },
-  software: { Icon: BriefcaseBusiness, color: '#9BB89A' },
+  projects: { Icon: FolderGit2, color: '#8BEAF7' },
+  software: { Icon: BriefcaseBusiness, color: '#9CB2BF' },
 };
 
 export default function SkillCard({ skill, index }) {
@@ -33,6 +33,21 @@ export default function SkillCard({ skill, index }) {
 
   return (
     <li className={`skill-item skill-item-${direction}`}>
+      {index === 0 && (
+        <div className="skill-anchor" aria-hidden="true">
+          <span className="skill-anchor-pole" />
+          <svg
+            className="skill-anchor-chain"
+            viewBox="0 0 24 32"
+            focusable="false"
+          >
+            <ellipse cx="12" cy="4" rx="3.5" ry="5" transform="rotate(24 12 4)" />
+            <ellipse cx="12" cy="11.5" rx="3.5" ry="5" transform="rotate(-24 12 11.5)" />
+            <ellipse cx="12" cy="19" rx="3.5" ry="5" transform="rotate(24 12 19)" />
+            <ellipse cx="12" cy="26.5" rx="3.5" ry="5" transform="rotate(-24 12 26.5)" />
+          </svg>
+        </div>
+      )}
       <article className="project-card skill-card" style={{ '--skill-color': color }}>
         <div className="project-art skill-art">
           <Icon className="skill-logo" aria-hidden="true" />
@@ -51,6 +66,7 @@ export default function SkillCard({ skill, index }) {
       <svg
         className={`skill-chain skill-chain-${direction === 'left' ? 'right' : 'left'}`}
         viewBox="0 0 100 54"
+        preserveAspectRatio="none"
         aria-hidden="true"
         focusable="false"
       >

@@ -6,6 +6,7 @@ import WorkSection from './components/WorkSection.jsx';
 import AboutSection from './components/AboutSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
+import AimCursor from './components/AimCursor.jsx';
 import { profile, projects } from './data/portfolio.js';
 import { translations } from './data/translations.js';
 import './styles.css';
@@ -86,6 +87,7 @@ export default function App() {
 
   return (
     <div className={language === 'ne' ? 'site-shell language-nepali' : 'site-shell'}>
+      <AimCursor />
       <SiteHeader
         initials={profile.initials}
         availability={copy.availability}

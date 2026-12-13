@@ -13,6 +13,7 @@ export default function SiteHeader({
   onNavigate,
 }) {
   const navigationRef = useRef(null);
+  const highlightRef = useRef(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -67,6 +68,59 @@ export default function SiteHeader({
     return () => gsap.killTweensOf([navigation, ...links]);
   }, [menuOpen]);
 
+  const moveNavigationHighlight = (link, clientX, clientY) => {
+    const navigation = navigationRef.current;
+    const highlight = highlightRef.current;
+    if (!navigation || !highlight) return;
+
+    const navigationBounds = navigation.getBoundingClientRect();
+    const linkBounds = link.getBoundingClientRect();
+    const pointerX = clientX === undefined
+      ? '50%'
+      : `${((clientX - linkBounds.left) / linkBounds.width) * 100}%`;
+    const pointerY = clientY === undefined
+      ? '50%'
+      : `${((clientY - linkBounds.top) / linkBounds.height) * 100}%`;
+
+    highlight.style.width = `${linkBounds.width}px`;
+    highlight.style.height = `${linkBounds.height}px`;
+    highlight.style.transform = `translate3d(${linkBounds.left - navigationBounds.left}px, ${linkBounds.top - navigationBounds.top}px, 0)`;
+    highlight.style.setProperty('--nav-pointer-x', pointerX);
+    highlight.style.setProperty('--nav-pointer-y', pointerY);
+    highlight.dataset.visible = 'true';
+  };
+
+  const handleNavigationPointerMove = (event) => {
+    if (event.pointerType === 'touch' || !(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (link && navigationRef.current?.contains(link)) {
+      moveNavigationHighlight(link, event.clientX, event.clientY);
+    }
+  };
+
+  const handleNavigationFocus = (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (link && navigationRef.current?.contains(link)) moveNavigationHighlight(link);
+  };
+
+  const handleNavigationBlur = (event) => {
+    if (!navigationRef.current?.contains(event.relatedTarget)) {
+      if (highlightRef.current) highlightRef.current.dataset.visible = 'false';
+    }
+  };
+
+  const handleNavigate = () => {
+    if (highlightRef.current) highlightRef.current.dataset.visible = 'false';
+    onNavigate();
+  };
+
+  const handleNavigationPointerLeave = () => {
+    if (!navigationRef.current?.contains(document.activeElement) && highlightRef.current) {
+      highlightRef.current.dataset.visible = 'false';
+    }
+  };
+
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" aria-label={copy.backToTop}>
@@ -77,10 +131,16 @@ export default function SiteHeader({
         className={menuOpen ? 'nav nav-open' : 'nav'}
         aria-label={copy.mainNavigation}
         ref={navigationRef}
+        onPointerMove={handleNavigationPointerMove}
+        onPointerLeave={handleNavigationPointerLeave}
+        onFocusCapture={handleNavigationFocus}
+        onBlurCapture={handleNavigationBlur}
       >
-        <a href="#work" onClick={onNavigate}>{copy.work} <small>04</small></a>
-        <a href="#about" onClick={onNavigate}>{copy.about}</a>
-        <a href="#contact" onClick={onNavigate}>
+        <span className="nav-highlight" aria-hidden="true" ref={highlightRef} />
+        <a href="#work" onClick={handleNavigate}>{copy.work} <small>04</small></a>
+        <a href="#about" onClick={handleNavigate}>{copy.about}</a>
+        <a href="#skill-stack-title" onClick={handleNavigate}>{copy.stack}</a>
+        <a href="#contact" onClick={handleNavigate}>
           {copy.contact} <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </nav>
