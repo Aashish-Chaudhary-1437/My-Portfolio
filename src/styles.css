@@ -357,7 +357,7 @@ button{
 }
 .hero-grid{
   display:grid;
-  grid-template-columns:1.4fr .6fr;
+  grid-template-columns:minmax(0,1fr);
   align-items:end;
   position:relative;
   z-index:1;
@@ -376,12 +376,19 @@ button{
   pointer-events:none
 }
 .hero h1{
-  font:600 clamp(72px,10.5vw,150px)/.87 var(--display);
+  font:600 clamp(72px,10.5vw,150px)/1.25 var(--display);
   letter-spacing:-.095em;
   margin:0;
   position:relative;
   z-index:1;
   text-shadow:0 0 26px rgba(0,221,242,.12)
+}
+.hero h1>.heading-hover-text{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  padding-right:.12em;
+  white-space:nowrap
 }
 .hero-bottom{
   align-items:flex-end;
@@ -1346,7 +1353,7 @@ button{
     top:18%
   }
   .hero-grid{
-    grid-template-columns:1fr .55fr
+    grid-template-columns:minmax(0,1fr)
   }
   .hero h1{
     font-size:clamp(65px,12vw,100px)
@@ -1478,7 +1485,7 @@ button{
     padding-bottom:0
   }
   .hero h1{
-    font-size:clamp(65px,15vw,91px)
+    font-size:clamp(60px,14vw,84px)
   }
   .hero-spark{
     right:3%;

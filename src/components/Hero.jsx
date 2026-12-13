@@ -86,7 +86,10 @@ export default function Hero({ role, location, portrait, copy }) {
         <div className="hero-title-wrap">
           <h1 id="hero-title" className="heading-hover">
             <span className="heading-hover-text">
-              {copy.headingTop}<br />{copy.headingBottom}
+              {copy.headingTop}
+            </span>
+            <span className="heading-hover-text">
+              {copy.headingBottom}
               <span className="title-dot heading-hover-text">{copy.headingMark}</span>
             </span>
           </h1>
