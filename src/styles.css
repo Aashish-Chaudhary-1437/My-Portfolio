@@ -1395,22 +1395,46 @@ button{
     font-size:14px
   }
   .about-tags{
-    --skill-card-width:min(360px,80%);
+    --skill-card-width:min(290px,68%);
     --skill-card-inset:0%;
     margin-top:14px;
-    padding-top:18px;
-    gap:34px
+    padding-top:14px;
+    gap:24px
   }
   .skill-stack-heading{margin-top:42px}
   .skill-stack-title{font-size:clamp(20px,5.5vw,25px)}
-  .skill-art{height:94px}
-  .skill-logo{width:38px;height:38px}
-  .skill-meta{padding:10px 12px 12px}
-  .skill-meta h3{font-size:16px}
-  .skill-meta p{font-size:10px}
+  .skill-card.project-card{
+    display:grid;
+    grid-template-rows:45% 55%;
+    aspect-ratio:1;
+  }
+  .about-tags{
+    --skill-card-width:min(140px,44%);
+    --skill-card-inset:2%;
+    gap:18px
+  }
+  .skill-card .skill-art{
+    width:auto;
+    height:100%;
+    min-height:0;
+    border-radius:11px 11px 0 0
+  }
+  .skill-card .project-cover-type{display:none}
+  .skill-logo{width:30px;height:30px}
+  .skill-meta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:6px 8px;
+    text-align:center
+  }
+  .skill-meta>div{width:100%}
+  .skill-meta h3{font-size:clamp(11px,3.8vw,13px);line-height:1.1;margin-bottom:2px}
+  .skill-meta p{font-size:9px;line-height:1.15}
   .skill-chain{
-    width:clamp(36px,12vw,48px);
-    height:37px
+    top:calc(100% - 3px);
+    width:clamp(28px,10vw,36px);
+    height:21px
   }
   .contact-section{
     padding-top:35px;
