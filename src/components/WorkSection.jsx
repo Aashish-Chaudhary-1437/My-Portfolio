@@ -11,7 +11,7 @@ export default function WorkSection({ projects, copy, language }) {
     const rows = Array.from(sectionRef.current?.querySelectorAll('.project-row') || []);
     if (!rows.length || !('IntersectionObserver' in window)) return undefined;
 
-    const mobileMotion = window.matchMedia('(max-width: 600px)').matches;
+    const mobileMotion = window.matchMedia('(max-width: 800px)').matches;
     const travel = mobileMotion ? 24 : 64;
     const animations = new Map();
     const rowParts = rows.map((row, index) => {

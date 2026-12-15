@@ -78,6 +78,7 @@ export default function Hero({ role, location, portrait, copy }) {
           <span>YOUR PORTRAIT</span>
         </div>
       )}
+      <div className="hero-spark" aria-hidden="true"><Asterisk /></div>
       <div className="hero-topline">
         <span>{role.toUpperCase()}</span>
         <span>{copy.location.replace('{location}', location).toUpperCase()} ↗</span>
@@ -93,7 +94,6 @@ export default function Hero({ role, location, portrait, copy }) {
               <span className="title-dot heading-hover-text">{copy.headingMark}</span>
             </span>
           </h1>
-          <div className="hero-spark" aria-hidden="true"><Asterisk /></div>
         </div>
       </div>
       <div className="hero-bottom">

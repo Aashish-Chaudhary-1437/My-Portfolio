@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { Asterisk } from 'lucide-react';
 import SkillCard from './SkillCard.jsx';
 
-export default function AboutSection({ services, copy }) {
+export default function AboutSection({ services, copy, language }) {
   const firstSentenceRef = useRef(null);
   const secondSentenceRef = useRef(null);
   const skillListRef = useRef(null);
@@ -12,24 +12,25 @@ export default function AboutSection({ services, copy }) {
     const sentences = [firstSentenceRef.current, secondSentenceRef.current].filter(Boolean);
     if (sentences.length !== 2) return undefined;
 
-    gsap.set(sentences, { yPercent: 120, autoAlpha: 0 });
+    const travel = language === 'ne' ? 0 : 120;
+    gsap.set(sentences, { yPercent: travel, autoAlpha: 0 });
     gsap.set(sentences[0], { yPercent: 0, autoAlpha: 1 });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const timeline = gsap.timeline({ repeat: -1 });
     timeline
-      .to(sentences[0], { yPercent: -120, autoAlpha: 0, duration: 0.36, delay: 1.9, ease: 'power2.in' })
-      .set(sentences[1], { yPercent: 120, autoAlpha: 0 })
+      .to(sentences[0], { yPercent: -travel, autoAlpha: 0, duration: 0.36, delay: 1.9, ease: 'power2.in' })
+      .set(sentences[1], { yPercent: travel, autoAlpha: 0 })
       .to(sentences[1], { yPercent: 0, autoAlpha: 1, duration: 0.42, ease: 'power3.out' })
-      .to(sentences[1], { yPercent: -120, autoAlpha: 0, duration: 0.36, delay: 1.9, ease: 'power2.in' })
-      .set(sentences[0], { yPercent: 120, autoAlpha: 0 })
+      .to(sentences[1], { yPercent: -travel, autoAlpha: 0, duration: 0.36, delay: 1.9, ease: 'power2.in' })
+      .set(sentences[0], { yPercent: travel, autoAlpha: 0 })
       .to(sentences[0], { yPercent: 0, autoAlpha: 1, duration: 0.42, ease: 'power3.out' });
 
     return () => {
       timeline.kill();
       gsap.set(sentences, { clearProps: 'all' });
     };
-  }, [copy.headingTop, copy.headingBottom]);
+  }, [copy.headingTop, copy.headingBottom, language]);
 
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;

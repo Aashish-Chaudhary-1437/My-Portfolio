@@ -110,7 +110,7 @@ export default function App() {
           copy={copy.hero}
         />
         <WorkSection projects={projects} copy={copy.work} language={language} />
-        <AboutSection services={copy.about.services} copy={copy.about} />
+        <AboutSection services={copy.about.services} copy={copy.about} language={language} />
         <ContactSection email={profile.email} whatsapp={profile.whatsapp} copy={copy.contact} language={language} />
       </main>
       <SiteFooter initials={profile.initials} name={copy.displayName} social={profile.social} copy={copy.footer} />
